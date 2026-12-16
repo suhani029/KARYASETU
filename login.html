@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KARYASETU | Sign in</title>
+
+<link href="/vendor/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261214">
+</head>
+<body class="login-body">
+<main class="login-layout">
+<section class="login-story">
+<a class="brand brand-light" href="{{ url_for('login') }}"><span class="brand-mark">K</span><span><b>KARYASETU</b><small>The Bridge to Smarter Work</small></span></a>
+<div class="story-copy"><p class="eyebrow">GOVERNMENT WORKFLOW, SIMPLIFIED</p><h1>Good work moves<br><em>forward.</em></h1><p>A shared workspace to organise tasks, follow approvals and keep every deadline in view.</p></div>
+<div class="story-footer"><span><b>One workspace</b><small>for everyday office work</small></span><span><b>Clear ownership</b><small>from assignment to approval</small></span></div>
+</section>
+<section class="login-panel"><form class="login-card" method="post" action="{{ url_for('login') }}">
+<div class="brand mobile-brand"><span class="brand-mark">K</span><span><b>KARYASETU</b><small>The Bridge to Smarter Work</small></span></div>
+<p class="eyebrow">WELCOME BACK</p><h2>Sign in to your workspace</h2><p class="muted">Enter your registered account details.</p>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="form-message {{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+<label for="email">Email address</label><input id="email" name="email" type="email" required autocomplete="username" placeholder="name@department.gov.in">
+<label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password">
+<button class="btn primary full" type="submit">Sign in <span>→</span></button>
+<p class="auth-switch">New to KARYASETU? <a href="{{ url_for('signup') }}">Create an account</a></p>
+<p class="auth-note">New sign-ups are registered as Employees and require Admin approval before login.</p>
+</form><footer class="login-legal">KARYASETU · Digital Productivity &amp; Workflow Management System</footer></section>
+</main>
+</body></html>
